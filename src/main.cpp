@@ -12,7 +12,7 @@ OrginalTimer OrginalTimerFunction = nullptr;
 typedef void(__cdecl* DashRing)(int characterNo);
 DashRing SpawnDashRing = (DashRing)0x00630A10;
 
-unsigned char FrameCounter = 0;
+int FrameCounter = -1;
 float Constant = 0;
 float AddConstant = 0;
 float MultiplicationConstant = 0;
@@ -27,7 +27,7 @@ void BoostLogic() {
     volatile uintptr_t& CharacterBase = reinterpret_cast<volatile uintptr_t*>(0x00A4B1B0)[Role];
     volatile float& Velocity = *reinterpret_cast<volatile float*>(CharacterBase + 0x108);
 
-    if (Velocity <= 0.0f || Velocity >= ConfigSettings.Maximum_Velocity) return;
+    if (Velocity <= 0.0f) return;
 
     if (!ConfigSettings.Boost_For_All && Role != 0) return;
 
@@ -44,23 +44,21 @@ void BoostLogic() {
         if (TeamBlastState == 1) TeamBlastState = 0;
 
     }
-
-    Velocity += AddConstant + sqrtf(Velocity) * MultiplicationConstant;
-
-    if (!ConfigSettings.Boost_Rings) return;
+    
     FrameCounter++;
-    if (FrameCounter >= ConfigSettings.Boost_Rings_Frequency) {
-        FrameCounter = 0;
+    if (FrameCounter >= ConfigSettings.Boost_Rings_Frequency && ConfigSettings.Boost_Rings) {
+        FrameCounter = -1;
 
         for (int i = 0; i < ConfigSettings.Boost_Rings_Color_Intensity; i++) {
-            SpawnDashRing(0); // for speed;
-            if (ConfigSettings.Boost_For_All) {
-                SpawnDashRing(1); // for fly;
-                SpawnDashRing(2); // for power;
-            }
+            SpawnDashRing(Role);
 
         }
+
     }
+
+    if (Velocity >= ConfigSettings.Maximum_Velocity) return;
+
+    Velocity += AddConstant + sqrtf(Velocity) * MultiplicationConstant;
 
     return;
 }

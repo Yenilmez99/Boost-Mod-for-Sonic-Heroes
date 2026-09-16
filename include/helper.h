@@ -16,7 +16,7 @@ struct Settings {
     float In_How_Many_Second = 2.0f;
     bool Boost_For_All = true;
     bool Limited_Boost = false;
-    bool Boost_Rings = false; // Boost Ring frequency
+    bool Boost_Rings = false;
 };
 
 bool inline isKeyPressed(const int& Boost_Controller_Key) {
