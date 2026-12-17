@@ -2,16 +2,16 @@
   "ModId": "sonicheroes.mechanic.boostforsh",
   "ModName": "Boost for Sonic Heroes",
   "ModAuthor": "Yenilmez99",
-  "ModVersion": "4.2.0",
+  "ModVersion": "4.3.0",
   "ModDescription": "Adds a boost feature to the Sonic Heroes game.",
-  "ModDll": "MyModConfigurator.dll",
+  "ModDll": "",
   "ModIcon": "Preview.png",
-  "ModR2RManagedDll32": "x86/MyModConfigurator.dll",
-  "ModR2RManagedDll64": "x64/MyModConfigurator.dll",
-  "ModNativeDll32": "SH_boost.dll",
+  "ModR2RManagedDll32": "",
+  "ModR2RManagedDll64": "",
+  "ModNativeDll32": "SH_Boost.dll",
   "ModNativeDll64": "",
   "IsLibrary": false,
-  "ReleaseMetadataFileName": "MyModConfigurator.json",
+  "ReleaseMetadataFileName": "",
   "PluginData": {
     "GameBanana": {
       "ItemType": "Mod",
@@ -19,7 +19,9 @@
     }
   },
   "IsUniversalMod": false,
-  "ModDependencies": [ "reloaded.sharedlib.hooks" ],
+  "ModDependencies": [
+    "reloaded.universal.redirector"
+  ],
   "OptionalDependencies": [],
   "SupportedAppId": [
     "tsonic_win.exe"
