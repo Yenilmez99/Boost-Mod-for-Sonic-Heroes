@@ -22,7 +22,7 @@ static bool consume_team_blast() {
     }
 
     tb_bar -= 0.1f;
-    volatile unsigned char tb_state = *((volatile unsigned char*)addr::TeamBlast_State);
+    volatile unsigned char& tb_state = *((volatile unsigned char*)addr::TeamBlast_State);
     if (tb_state == 1) tb_state = 0;
     return true;
 }

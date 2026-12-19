@@ -29,6 +29,7 @@ void GetSettings(HMODULE& dllHModule) {
             settings.Boost_Rings_Frequency = ConfigData.value("Boost_Rings_Frequency", 5);
             settings.Maximum_Velocity = ConfigData.value("Maximum_Velocity", 15.0f);
             settings.In_How_Many_Second = ConfigData.value("In_How_Many_Second", 2.0f);
+            if (settings.In_How_Many_Second <= 0.0f) settings.In_How_Many_Second = 2.0f;
             settings.Boost_For_All = ConfigData.value("Boost_For_All", true);
             settings.Limited_Boost = ConfigData.value("Limited_Boost", false);
             settings.Boost_Rings = ConfigData.value("Boost_Rings", false);
@@ -51,7 +52,7 @@ void GetSettings(HMODULE& dllHModule) {
             for (int i = 0; i < controllerKeyMap.size(); ++i) {
                 if (controllerKeyMap[i].name.compare(keyStr) == 0) {
                     settings.Boost_Controller_Key = controllerKeyMap[i].index;
-                    return;
+                    break;
                 }
             }
 
