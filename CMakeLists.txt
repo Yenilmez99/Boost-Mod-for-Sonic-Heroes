@@ -19,7 +19,7 @@ FetchContent_Declare(
 )
 FetchContent_MakeAvailable(minhook)
 
-add_library(SH_Boost SHARED src/main.cpp "include/helper.hpp")
+add_library(SH_Boost SHARED src/main.cpp src/game.cpp src/config.cpp src/boost.cpp src/hooks.cpp)
 
 set_target_properties(SH_Boost PROPERTIES
     RUNTIME_OUTPUT_DIRECTORY "${CMAKE_BINARY_DIR}/sonicheroes.mechanic.boostforsh"
