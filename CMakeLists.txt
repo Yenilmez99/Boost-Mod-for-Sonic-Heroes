@@ -1,7 +1,7 @@
 cmake_minimum_required(VERSION 3.15)
 
 # --- C++ Project ---
-project(SH_boost_workspace VERSION 4.3.0 LANGUAGES CXX)
+project(SH_boost_workspace LANGUAGES CXX)
 
 set(CMAKE_CXX_STANDARD 17)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
